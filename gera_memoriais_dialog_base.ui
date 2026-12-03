@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Gera Memoriais</string>
+   <string>ReurbLote</string>
   </property>
   <widget class="QgsFileWidget" name="seletor_dxf">
    <property name="geometry">

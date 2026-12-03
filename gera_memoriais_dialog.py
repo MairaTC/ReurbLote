@@ -116,7 +116,7 @@ class GeraMemoriaisDialog(QtWidgets.QDialog, FORM_CLASS):
 
     def aviso(self, texto):
         """Mostra uma caixa de aviso."""
-        QtWidgets.QMessageBox.warning(self, "Gera Memoriais", texto)
+        QtWidgets.QMessageBox.warning(self, "ReurbLote", texto)
 
     def gerar(self):
         """O roteiro: confere a janela, roda as etapas e salva o GeoPackage e o DOCX."""
@@ -239,8 +239,8 @@ class GeraMemoriaisDialog(QtWidgets.QDialog, FORM_CLASS):
             saida.salvar_docx(lotes, dados, caminho_docx, mensagens)
 
         except Exception as erro:
-            QgsMessageLog.logMessage("\n".join(mensagens) + "\nERRO: " + str(erro), "Gera Memoriais", Qgis.Critical)
-            QtWidgets.QMessageBox.critical(self, "Gera Memoriais", "Erro ao gerar:\n" + str(erro))
+            QgsMessageLog.logMessage("\n".join(mensagens) + "\nERRO: " + str(erro), "ReurbLote", Qgis.Critical)
+            QtWidgets.QMessageBox.critical(self, "ReurbLote", "Erro ao gerar:\n" + str(erro))
             return
 
         # ---------- resumo no painel de log e resultado no mapa ----------
@@ -249,12 +249,12 @@ class GeraMemoriaisDialog(QtWidgets.QDialog, FORM_CLASS):
             for lado in lote["lados"]:
                 mensagens.append(f"{lado['vertice']} {lado['comprimento']:.2f} m -> {saida.texto_confrontantes(lado)}")
         for mensagem in mensagens:
-            QgsMessageLog.logMessage(mensagem, "Gera Memoriais", Qgis.Info)
+            QgsMessageLog.logMessage(mensagem, "ReurbLote", Qgis.Info)
 
         camada = QgsVectorLayer(caminho_gpkg + "|layername=lotes", "lotes_memorial", "ogr")
         if camada.isValid():
             QgsProject.instance().addMapLayer(camada)
         QtWidgets.QMessageBox.information(
-            self, "Gera Memoriais",
+            self, "ReurbLote",
             f"{len(lotes)} lotes processados.\nGeoPackage: {caminho_gpkg}\nDOCX: {caminho_docx}\n"
-            "Detalhes no painel Mensagens de Log, aba 'Gera Memoriais'.")
+            "Detalhes no painel Mensagens de Log, aba 'ReurbLote'.")

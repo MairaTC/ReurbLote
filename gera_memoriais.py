@@ -60,7 +60,7 @@ class GeraMemoriais:
 
         # Declare instance attributes
         self.actions = []
-        self.menu = self.tr(u'&Gera Memoriais')
+        self.menu = self.tr(u'&ReurbLote')
 
         # Check if plugin was started the first time in current QGIS session
         # Must be set in initGui() to survive plugin reloads
@@ -162,7 +162,7 @@ class GeraMemoriais:
         icon_path = os.path.join(os.path.dirname(__file__), 'icon.png')
         self.add_action(
             icon_path,
-            text=self.tr(u'Gera Memoriais'),
+            text=self.tr(u'ReurbLote'),
             callback=self.run,
             parent=self.iface.mainWindow())
 
@@ -174,7 +174,7 @@ class GeraMemoriais:
         """Removes the plugin menu item and icon from QGIS GUI."""
         for action in self.actions:
             self.iface.removePluginMenu(
-                self.tr(u'&Gera Memoriais'),
+                self.tr(u'&ReurbLote'),
                 action)
             self.iface.removeToolBarIcon(action)
 

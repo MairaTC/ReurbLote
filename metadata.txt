@@ -3,7 +3,7 @@
 # This file should be included when you package your plugin.# Mandatory items:
 
 [general]
-name=Gera Memoriais
+name=ReurbLote
 qgisMinimumVersion=3.0
 description=Gera memoriais descritivos a partir de plantas de loteamento
 version=0.1
