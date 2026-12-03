@@ -274,8 +274,13 @@ def paragrafo_xml(estilo, conteudo):
 # (menos no último lote, a assinatura termina com uma quebra de página)
 def memorial_xml(lote, dados, ultimo):
 
-    # monta o título com o carimbo, marcando falta de dado em vermelho
-    titulo = trecho_com_falta("MEMORIAL DESCRITIVO DO " + (dados["carimbo"].upper() or FALTA))
+    # o título é o carimbo como foi preenchido; se ficou em branco,
+    # usa o padrão com a falta de dado em vermelho
+    carimbo = dados["carimbo"].upper()
+    if carimbo:
+        titulo = trecho_com_falta(carimbo)
+    else:
+        titulo = trecho_com_falta("MEMORIAL DESCRITIVO DO " + FALTA)
 
     # monta o texto em partes; lote e indicação fiscal ficam em negrito
     texto = montar_texto(lote, dados)
